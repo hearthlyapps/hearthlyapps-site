@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charger Drama: try one episode (browser simulation)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Plug in a pretend phone at 12% and hear one real Charger Drama episode. A browser simulation of the iPhone app, with her synthetic voice.">
+<link rel="canonical" href="https://hearthlyapps.com/charger-drama/demo/">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,900&family=Great+Vibes&display=swap" rel="stylesheet">
+<!--
+  DEPLOYMENT
+  Lives at https://hearthlyapps.com/charger-drama/demo/ (noindex, linked only from the Charger
+  Drama support and privacy footers). Self-contained like /snooze-control/demo/: no site CSS, no
+  analytics, no cookies, nothing sent anywhere. Written 2026-12-18; not yet deployed.
+
+  CONTENT SOURCE
+  One real episode from ChargerDrama/ios/DramaKit/Sources/DramaKit/Resources/episodes.json:
+  plug_low_cordcame ("He Came Back", plugIn, 6 to 20 percent), lines word for word. Voice files
+  voices/plug_low_cordcame-0..2.m4a are copies of ChargerDrama/ios/ChargerDrama/Resources/Voices/
+  (rendered by the app's own voice chain on 2026-12-18); voices/swell.m4a is Resources/Sounds/
+  swell.wav re-encoded. If those files are re-rendered before release, copy them again.
+  Colours are the app's design tokens (velvet, wine, blush, pearl, gold, charge).
+  GATE 0: this page shows only the in-app reaction; it does not promise anything with the app
+  closed. Keep it that way unless ChargerDrama/WORKLOG.md records "Gate 0: Go".
+-->
+<style>
+  :root { --velvet:#2A0814; --wine:#6E0E2A; --plum:#3F0D1F; --blush:#F7C6C9; --pearl:#FFF6EC; --gold:#E8C27A; --lips:#C8163A; --charge:#6BE6A0; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:#1a050c; color:var(--pearl);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif; }
+  body { display:flex; flex-direction:column; align-items:center; gap:14px; padding:14px 12px 28px; }
+  .note { max-width:400px; font-size:13px; line-height:1.45; color:#e9d6d8; text-align:center; margin:0; }
+  .note a { color:var(--gold); }
+  .phone { position:relative; width:min(390px, 100vw - 24px); height:min(780px, 100dvh - 190px); min-height:560px;
+    border-radius:44px; overflow:hidden; background:radial-gradient(120% 70% at 50% 35%, var(--wine) 0%, var(--plum) 55%, var(--velvet) 100%);
+    box-shadow:0 0 0 10px #120308, 0 24px 60px rgba(0,0,0,.55); display:flex; flex-direction:column; }
+  .status { height:48px; flex:none; display:flex; justify-content:space-between; align-items:center; padding:0 26px;
+    font-weight:600; font-size:15px; }
+  .batt { display:flex; align-items:center; gap:6px; font-variant-numeric:tabular-nums; }
+  .cell { position:relative; width:27px; height:13px; border:1.5px solid rgba(255,246,236,.8); border-radius:4px; padding:1.5px; }
+  .cell::after { content:""; position:absolute; right:-4px; top:3.5px; width:2px; height:4px; background:rgba(255,246,236,.8); border-radius:0 1px 1px 0; }
+  .fill { height:100%; width:12%; background:var(--lips); border-radius:1.5px; transition:background .3s; }
+  .charging .fill { background:var(--charge); }
+  .bolt { display:none; color:var(--charge); }
+  .charging .bolt { display:inline-block; }
+  .show { text-align:center; margin-top:18px; font-family:"Great Vibes",cursive; font-size:26px; color:var(--blush); }
+  .chyron { margin:6px auto 0; padding:4px 12px; border:1px solid rgba(232,194,122,.55); border-radius:2px;
+    font-size:11px; letter-spacing:2.4px; text-transform:uppercase; color:var(--gold); }
+  .stage { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:0 26px; text-align:center; }
+  .title { font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:900; font-size:34px; line-height:1.1; margin:0 0 4px; }
+  .direction { font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:700; color:var(--blush); opacity:.8; min-height:22px; margin:18px 0 6px; font-size:16px; }
+  .line { font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:700; font-size:27px; line-height:1.25; min-height:136px; margin:0; }
+  .line span { opacity:.12; transition:opacity .18s; }
+  .line span.on { opacity:1; }
+  .pct { font-size:58px; font-weight:800; letter-spacing:-1px; font-variant-numeric:tabular-nums; margin:0; }
+  .hint { color:rgba(255,246,236,.7); font-size:14px; margin:8px 0 0; }
+  .controls { flex:none; padding:16px 22px 30px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  button { font:inherit; cursor:pointer; border:0; }
+  .plug { width:100%; max-width:300px; padding:16px; border-radius:999px; background:var(--gold); color:var(--velvet);
+    font-weight:700; font-size:18px; }
+  .plug:disabled { opacity:.45; cursor:default; }
+  .plug:focus-visible, .again:focus-visible { outline:3px solid var(--pearl); outline-offset:3px; }
+  .again { background:none; color:var(--blush); text-decoration:underline; font-size:15px; padding:6px; }
+  .cord { width:4px; height:0; background:linear-gradient(var(--pearl), #d9cfc4); margin:0 auto; border-radius:2px; transition:height .5s ease; }
+  .plugged .cord { height:46px; }
+  .foot { font-size:12px; color:#bfa9ac; text-align:center; max-width:400px; margin:0; line-height:1.5; }
+  .foot a { color:#e6cfa0; }
+  @media (prefers-reduced-motion: reduce) { .line span, .cord, .fill { transition:none; } }
+</style>
+</head>
+<body>
+
+<p class="note"><strong>A browser simulation of one episode</strong> of Charger Drama, an iPhone app. The voice is
+synthetic (AI-generated with an open-source voice model) and is the same recording the app plays. In the app she
+reacts to your real charger while the app is open.</p>
+
+<div class="phone" id="phone">
+  <div class="status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="batt" id="batt"><svg class="bolt" width="9" height="13" viewBox="0 0 9 13" aria-hidden="true"><path d="M5.5 0 0 7.2h3.6L2.9 13 9 5.4H5.2z" fill="currentColor"/></svg><span id="pctSmall">12%</span><span class="cell"><span class="fill"></span></span></span>
+  </div>
+  <div class="show">The Young and the Rechargeable</div>
+  <div class="chyron" id="chyron">Previously: 12% and fading</div>
+
+  <div class="stage" aria-live="polite">
+    <div id="idle">
+      <p class="pct" id="pctBig">12%</p>
+      <p class="hint">Vivienne Lithium is your phone. She has been waiting.</p>
+    </div>
+    <div id="scene" hidden>
+      <p class="title">He Came Back</p>
+      <p class="direction" id="direction"></p>
+      <p class="line" id="line"></p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="cord" aria-hidden="true"></div>
+    <button class="plug" id="plug" type="button">Plug in at 12%</button>
+    <button class="again" id="again" type="button" hidden>Unplug and try again</button>
+  </div>
+</div>
+
+<p class="foot">Lines from episode "He Came Back", word for word from the app. Fictional character.
+<a href="/charger-drama/support/">Support</a> &middot; <a href="/charger-drama/privacy/">Privacy</a> &middot;
+<a href="/">hearthlyapps</a></p>
+
+<script>
+(function () {
+  "use strict";
+  // Episode plug_low_cordcame from episodes.json. Faces become stage directions.
+  var BEATS = [
+    { dir: "(gasps)", say: "Cord. You came. You actually came.", src: "voices/plug_low_cordcame-0.m4a", hold: 0 },
+    { dir: "(smoldering)", say: "Don't say anything.", src: "voices/plug_low_cordcame-1.m4a", hold: 0.6 },
+    { dir: "(smoldering)", say: "Just... transfer.", src: "voices/plug_low_cordcame-2.m4a", hold: 0 }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var phone = $("phone"), batt = $("batt"), plug = $("plug"), again = $("again");
+  var running = false, timers = [], current = null;
+  var sting = new Audio("voices/swell.m4a"); sting.preload = "auto"; sting.volume = 0.55;
+  var clips = BEATS.map(function (b) { var a = new Audio(b.src); a.preload = "auto"; return a; });
+
+  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+  function wait(ms) { return new Promise(function (r) { later(r, ms); }); }
+
+  function showLine(text, seconds) {
+    var line = $("line");
+    line.textContent = "";
+    var words = text.split(" ");
+    words.forEach(function (w, i) {
+      var s = document.createElement("span");
+      s.textContent = (i ? " " : "") + w;
+      line.appendChild(s);
+    });
+    var spans = line.querySelectorAll("span");
+    var step = Math.max(0.12, seconds / words.length);
+    spans.forEach(function (s, i) { later(function () { s.className = "on"; }, i * step * 1000); });
+  }
+
+  function play(audio) {
+    return new Promise(function (resolve) {
+      current = audio;
+      audio.currentTime = 0;
+      var done = function () { audio.removeEventListener("ended", done); resolve(); };
+      audio.addEventListener("ended", done);
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { later(done, 1800); });
+    });
+  }
+
+  async function perform() {
+    if (running) return;
+    running = true;
+    plug.disabled = true;
+    phone.classList.add("plugged");
+    batt.classList.add("charging");
+    $("chyron").textContent = "Episode 1: He Came Back";
+    $("idle").hidden = true;
+    $("scene").hidden = false;
+    sting.currentTime = 0;
+    sting.play().catch(function () {});
+    await wait(350);
+    for (var i = 0; i < BEATS.length && running; i++) {
+      var b = BEATS[i], a = clips[i];
+      $("direction").textContent = b.dir;
+      var secs = isFinite(a.duration) && a.duration > 0 ? a.duration : 1.6;
+      showLine(b.say, secs * 0.92);
+      await play(a);
+      await wait(350 + b.hold * 1000);
+    }
+    running = false;
+    plug.hidden = true;
+    again.hidden = false;
+    again.focus();
+  }
+
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    if (current) { current.pause(); }
+    sting.pause();
+    running = false;
+    phone.classList.remove("plugged");
+    batt.classList.remove("charging");
+    $("chyron").textContent = "Previously: 12% and fading";
+    $("scene").hidden = true;
+    $("idle").hidden = false;
+    $("line").textContent = "";
+    $("direction").textContent = "";
+    plug.hidden = false;
+    plug.disabled = false;
+    again.hidden = true;
+    plug.focus();
+  }
+
+  plug.addEventListener("click", perform);
+  again.addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

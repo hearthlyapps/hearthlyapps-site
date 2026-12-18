@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charger Drama privacy policy | hearthlyapps</title>
+<meta name="description" content="What Charger Drama stores, what it sends, and what it never collects. No account, no ads, no tracking. Her episodes and your settings stay on your iPhone.">
+<link rel="canonical" href="https://hearthlyapps.com/charger-drama/privacy/">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+
+<!--
+  DEPLOYMENT
+  Lives at https://hearthlyapps.com/charger-drama/privacy/. The app links here from
+  Settings > About (ios/ChargerDrama/Views/SettingsView.swift), and this URL goes in App Store
+  Connect's privacy policy field. Asset paths are ../../ because the page is two levels deep,
+  same as /snooze-control/privacy/. Written 2026-12-18; not yet deployed.
+
+  CONTENT SOURCE
+  Every statement below describes code in Developer/ChargerDrama as read on 2026-12-18,
+  before the first release:
+    - on-device storage: App/Studio.swift (drama-state.json in Application Support, UserDefaults
+      keys in Pref), App/StageManager.swift (Documents/GuestStar/guest.m4a), App/Notifier.swift
+    - on-device AI: AI/WritersRoom.swift (FoundationModels, recaps and the Confessional)
+    - analytics: none. App/Analytics.swift holds no-op hooks; 1.0 links no analytics SDK
+      (project.yml) and declares no collected data (ChargerDrama/PrivacyInfo.xcprivacy)
+    - permissions: Info.plist (NSMicrophoneUsageDescription, NSPhotoLibraryUsageDescription),
+      Views/GuestStarView.swift (PhotosPicker, fileImporter, AVAudioRecorder), App/Notifier.swift
+    - sharing: Views/ShareCard.swift, Views/TheaterView.swift (ShareLink)
+  App Store Connect answer for 1.0: "Data Not Collected". If analytics are ever added, this page
+  changes before that version ships. If any file above changes, this page changes in the same commit.
+-->
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <img src="../../assets/img/app-icon.png" alt="" width="26" height="26" />
+      hearthlyapps
+    </a>
+    <div class="nav-links">
+      <a href="/charger-drama/demo/">Charger Drama</a>
+      <a href="/charger-drama/support/">Support</a>
+    </div>
+    <a class="btn btn--primary" href="/charger-drama/support/">Get help</a>
+  </div>
+</nav>
+
+<main id="main" class="band band--tight">
+  <div class="wrap">
+    <span class="eyebrow">Privacy</span>
+    <h1 class="d2" style="margin: 16px 0 0; max-width: 22ch;">Her drama stays on your phone.</h1>
+    <p class="lede" style="margin: 22px 0 52px;">What Charger Drama stores, what it sends, and what it never collects. <span class="small">Last updated: December 18, 2026 (before first release)</span></p>
+    <div class="prose">
+
+<p>This policy explains what the Charger Drama app ("Charger Drama," "we," "the app") stores,
+what leaves your iPhone, and the choices you have. Charger Drama is a comedy app: your phone
+becomes Vivienne Lithium, a fictional soap opera star, who reacts out loud when you plug in,
+unplug, or let the battery run low.</p>
+
+<h2>The short version</h2>
+<p>There is no account and no sign-in. Her episode history, your settings and anything you
+record or type stay on your iPhone. Charger Drama sends nothing to us or to anyone else: no
+analytics, no ads, no advertising identifiers and no tracking across apps or websites, so iOS
+never needs to ask permission to track you.</p>
+
+<h2>What stays on your iPhone</h2>
+<p>Charger Drama keeps the following in its own storage on your device. None of it is sent to
+us or to anyone else.</p>
+<ul>
+  <li><strong>Her memory:</strong> the episodes she has performed (episode number, which event
+  set it off, the battery level, and the time), plus the counts she brings up later, such as
+  how many times you plugged in today or how often the battery ran out this week.</li>
+  <li><strong>The name she calls you (optional):</strong> if you type one in Settings, it is
+  stored on your device and used only in her lines.</li>
+  <li><strong>A guest star clip (optional):</strong> if you add one, the app keeps a single
+  clip of up to 10 seconds in its own folder. "Remove the guest star" deletes it.</li>
+  <li><strong>Sound files for notifications:</strong> when she speaks through a notification,
+  the app saves that line's sound in its own folder so iOS can play it, and keeps only the
+  last few.</li>
+  <li><strong>Settings:</strong> your toggles, such as quiet on silent, whisper at night, and
+  whether the Theater opens when you plug in.</li>
+</ul>
+<p>Like any app's data, this is included in your iPhone's own backups if you use iCloud
+Backup or back up to a computer. We have no access to those backups.</p>
+
+<h2>On-device AI</h2>
+<p>On iPhones with Apple Intelligence turned on, and only if "Let her improvise" is on in
+Settings, Charger Drama uses Apple's on-device language model to write "Previously on..."
+recaps of your recent episodes and her replies in the Confessional. The model is given her
+recent episodes and, in the Confessional, the text you type. It runs entirely on your
+iPhone. Nothing is sent to us, to Apple's servers or to any other company. Without Apple
+Intelligence, the app uses recaps written in advance and the Confessional is hidden.</p>
+
+<h2>No analytics</h2>
+<p>Charger Drama has no analytics, no crash reporting service and no server. It does not send
+signals, counts or identifiers anywhere. We learn how the app is doing only from the totals
+Apple shows every developer in App Store Connect, which Apple collects under its own privacy
+policy and only from people who chose to share them with developers.</p>
+
+<h2>Permissions the app asks for</h2>
+<ul>
+  <li><strong>Notifications.</strong> Optional. Used so she can speak as a notification sound
+  (which respects silent mode and Focus) and, if you choose, to show her line as a banner.
+  Notifications are created on your iPhone; we run no notification server.</li>
+  <li><strong>Microphone.</strong> Asked only if you choose "Record 10 seconds" for a guest
+  star clip. The recording stays on your iPhone.</li>
+  <li><strong>Photos.</strong> Only if you choose a video from Photos for a guest star clip.
+  You pick the one video; the app keeps only up to 10 seconds of its sound.</li>
+</ul>
+<p>Choosing a file from Files needs no permission. The app never asks for your location,
+camera, contacts, calendar or health data.</p>
+
+<h2>Shortcuts</h2>
+<p>To let her react with the app closed, the Setup screen offers a Charger Drama shortcut that
+you add to Apple's Shortcuts app, with automations for plugging in, unplugging and low
+battery. Shortcuts runs on your iPhone under
+<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy
+policy</a>, and Charger Drama receives only which event happened and the battery level.</p>
+
+<h2>Sharing</h2>
+<p>An episode card is shared only when you tap Share, through the standard iOS share sheet, to
+the place you choose. We don't receive a copy.</p>
+
+<h2>What Charger Drama does not do</h2>
+<ul>
+  <li>No account, sign-in, email address or phone number.</li>
+  <li>No advertising, advertising identifiers or ad networks.</li>
+  <li>No tracking across other companies' apps or websites, and no data brokers.</li>
+  <li>No sale or sharing of data for advertising. There is no personal data for us to sell.</li>
+  <li>No use of your data to train AI models.</li>
+  <li>No in-app purchases.</li>
+</ul>
+
+<h2>Deleting your data</h2>
+<p>"Remove the guest star" deletes your clip. Deleting the app removes everything Charger
+Drama stored on your iPhone, including her memory of every episode.</p>
+<p>We hold nothing about you to delete: the app sends nothing to us.</p>
+
+<h2>Children</h2>
+<p>Charger Drama is a comedy app for teenagers and adults and is not directed at children under
+13. It collects no personal information from anyone, including children.</p>
+
+<h2>Your rights</h2>
+<p>Depending on where you live, laws such as the GDPR and the CCPA give you rights over personal
+data held about you. Because Charger Drama keeps your information on your device and sends
+nothing, we hold no personal data about you. If you have a
+question or request anyway, email us and we'll answer it.</p>
+
+<h2>Terms</h2>
+<p>Charger Drama is licensed under Apple's standard
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Licensed
+Application End User License Agreement</a>. It is an entertainment app. Vivienne Lithium and
+everyone in her show are fictional, and her voice is synthetic.</p>
+
+<h2>Changes to this policy</h2>
+<p>If a future version changes what the app stores or sends, this page will be updated before
+that version is released, with a new date at the top.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy:
+<a href="mailto:support@hearthlyapps.com?subject=Charger%20Drama%20privacy">support@hearthlyapps.com</a>.</p>
+
+<footer>
+This document describes Charger Drama's data practices as implemented in the app as of this
+writing. It is not legal advice, and it hasn't been reviewed by an attorney.
+</footer>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" style="color: var(--paper);">
+          <img src="../../assets/img/app-icon.png" alt="" width="26" height="26" />
+          hearthlyapps
+        </a>
+        <p class="small" style="margin-top: 14px; max-width: 34ch;">
+          Small, focused iPhone apps for the parts of life that deserve better software.
+        </p>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Charger Drama</div>
+        <a href="/charger-drama/demo/">Try an episode</a>
+        <a href="/charger-drama/support/">Support</a>
+        <a href="/charger-drama/privacy/">Privacy</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Company</div>
+        <a href="/">hearthlyapps</a>
+        <a href="mailto:support@hearthlyapps.com">support@hearthlyapps.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Dhanvanth Sundar Sankar. All rights reserved.</span>
+      <span>All characters are fictional.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

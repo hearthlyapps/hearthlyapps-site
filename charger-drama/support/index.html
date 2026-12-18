@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charger Drama support | hearthlyapps</title>
+<meta name="description" content="Help for Charger Drama: setting up the shortcut, when she stays quiet, sound on silent and in Focus, guest star clips, and how to reach the developer.">
+<link rel="canonical" href="https://hearthlyapps.com/charger-drama/support/">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+
+<!--
+  DEPLOYMENT
+  Lives at https://hearthlyapps.com/charger-drama/support/. The app links here from Settings >
+  About, and this URL goes in App Store Connect's Support URL field. Written 2026-12-18; not yet
+  deployed.
+
+  CONTENT SOURCE
+  Describes Developer/ChargerDrama as read on 2026-12-18: Views/SetupGuideView.swift (setup and
+  the Test it screen), Views/SettingsView.swift (quiet, whisper, Theater, improvise),
+  Views/GuestStarView.swift, App/Notifier.swift.
+  GATE 0: the "With the app closed" answers describe the shared Charger shortcut. Deploy them
+  only if ChargerDrama/WORKLOG.md records "Gate 0: Go". If Gate 0 is Stop, remove that section
+  (and the app would not be submitted in that state anyway). Do not add a number of taps here
+  until it is measured on a device (ChargerDrama/marketing/app-store-metadata.md claim C5).
+  Before deploying, confirm against the submitted build: each scene plays once (claim C8), the
+  guest star ships in 1.0 (C10), and the Settings labels quoted here still match.
+-->
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <img src="../../assets/img/app-icon.png" alt="" width="26" height="26" />
+      hearthlyapps
+    </a>
+    <div class="nav-links">
+      <a href="/charger-drama/demo/">Charger Drama</a>
+      <a href="/charger-drama/privacy/">Privacy</a>
+    </div>
+    <a class="btn btn--primary" href="mailto:support@hearthlyapps.com?subject=Charger%20Drama%20help">Email support</a>
+  </div>
+</nav>
+
+<main id="main" class="band band--tight">
+  <div class="wrap">
+    <span class="eyebrow">Charger Drama support</span>
+    <h1 class="d2" style="margin: 16px 0 0; max-width: 20ch;">She's being quiet? Let's fix that.</h1>
+    <p class="lede" style="margin: 22px 0 52px;">Charger Drama turns your iPhone into Vivienne Lithium, a soap opera star who reacts when you plug in, unplug or let the battery run low. If something isn't working, the answer is probably below. If it isn't, email us and the person who built the app replies.</p>
+    <div class="prose">
+
+<h2>Contact us</h2>
+<p>For questions, bug reports or feedback:
+<a href="mailto:support@hearthlyapps.com?subject=Charger%20Drama%20help">support@hearthlyapps.com</a>.
+We aim to reply within 2 business days. If she didn't react, tell us your iPhone model and iOS
+version (Settings, General, About) and what the app's "Test it" screen showed.</p>
+
+<div class="note note--ember">
+<p><strong>Quickest check:</strong> open Charger Drama and plug in. With the app open, she
+reacts straight away, no setup needed. If she does that, the app works and anything else is
+about the shortcut.</p>
+</div>
+
+<h2>With the app closed</h2>
+
+<p><strong>How do I set it up?</strong><br>
+Open the app's Setup screen and follow it from the top. It adds the Charger Drama shortcut to
+Apple's Shortcuts app and asks you to turn on its automations. Then use "Test it" on the same
+screen: plug in or unplug, and each trigger turns green when it reaches the app.</p>
+
+<p><strong>I plugged in and nothing happened.</strong><br>
+Open the Setup screen. If "Test it" says the shortcut didn't run, the automation is probably
+off or set to ask before running. Open the Shortcuts app, go to Library, then Automation, and check that the
+Charger Drama automations are on. Then plug in again with the Setup screen open.</p>
+
+<p><strong>It asks me before running.</strong><br>
+In the Shortcuts app, open the automation and make sure it is set to run without asking (on
+recent iOS versions this is "Run Immediately"). Charger Drama can't change that setting for
+you.</p>
+
+<h2>Sound</h2>
+
+<p><strong>Does she talk when my phone is on silent?</strong><br>
+You choose. In Settings, "Quiet on silent and in Focus" (on by default) makes her speak like a
+text message: silent mode and Focus keep her quiet. Turn it off and she speaks out loud even on
+silent. "Whisper between 11 PM and 7 AM" makes her quieter at night.</p>
+
+<p><strong>She's too quiet.</strong><br>
+She plays at your iPhone's volume. Turn the volume up, and check that "Quiet on silent and in
+Focus" isn't keeping her quiet. With quiet mode on, she needs notifications with sounds
+allowed for Charger Drama (Settings, Notifications, Charger Drama).</p>
+
+<p><strong>Will she play the same scene over and over?</strong><br>
+No. Each scene plays once per event, and she remembers what happened before: plug in three
+times in a day and she will notice.</p>
+
+<h2>Guest star</h2>
+
+<p><strong>Can I use my own sound?</strong><br>
+Yes. In Settings, Guest star, record 10 seconds, choose a file, or choose a video from Photos.
+The clip plays when you plug in, instead of her or before her, and she reacts to it in her
+next line. "Remove the guest star" deletes it.</p>
+
+<p><strong>Can I use a song?</strong><br>
+Only something you have the right to use. The clip stays on your phone; please don't post
+videos of other people's music.</p>
+
+<h2>Her lines</h2>
+
+<p><strong>Are the voice and the character real?</strong><br>
+No. Vivienne Lithium and everyone in her show are fictional, and her voice is synthetic, made
+with an open-source voice model. Every line was written by a person.</p>
+
+<p><strong>A line landed badly.</strong><br>
+Tell us which one (the episode title in the Theater helps). She jokes about herself and your
+battery habits, never about looks, health, race, religion, gender, sexuality or disability.</p>
+
+<p><strong>What is "Let her improvise"?</strong><br>
+On iPhones with Apple Intelligence turned on, Apple's on-device model writes "Previously on..."
+recaps and her replies in the Confessional. It runs on your iPhone and nothing you type leaves
+it. Turn it off in Settings.</p>
+
+<h2>Your data</h2>
+
+<p><strong>Do I need an account?</strong><br>
+No. There's no sign-up, no ads and nothing to buy. Her memory stays on your iPhone. The
+<a href="/charger-drama/privacy/">privacy policy</a> covers exactly what is stored and what is
+sent.</p>
+
+<footer>
+Charger Drama &middot; <a href="mailto:support@hearthlyapps.com">support@hearthlyapps.com</a>
+&middot; Licensed under Apple's
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">standard EULA</a>
+</footer>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" style="color: var(--paper);">
+          <img src="../../assets/img/app-icon.png" alt="" width="26" height="26" />
+          hearthlyapps
+        </a>
+        <p class="small" style="margin-top: 14px; max-width: 34ch;">
+          Small, focused iPhone apps for the parts of life that deserve better software.
+        </p>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Charger Drama</div>
+        <a href="/charger-drama/demo/">Try an episode</a>
+        <a href="/charger-drama/support/">Support</a>
+        <a href="/charger-drama/privacy/">Privacy</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Company</div>
+        <a href="/">hearthlyapps</a>
+        <a href="mailto:support@hearthlyapps.com">support@hearthlyapps.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Dhanvanth Sundar Sankar. All rights reserved.</span>
+      <span>All characters are fictional.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
