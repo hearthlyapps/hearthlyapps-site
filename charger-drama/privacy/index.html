@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Charger Drama privacy policy | hearthlyapps</title>
-<meta name="description" content="What Charger Drama stores, what it sends, and what it never collects. No account, no ads, no tracking. Her episodes and your settings stay on your iPhone.">
+<meta name="description" content="What Charger Drama stores, what it sends, and what it never collects. No account, no ads, no tracking. Her episodes and your settings stay on your iPhone; only anonymous usage signals leave it.">
 <link rel="canonical" href="https://hearthlyapps.com/charger-drama/privacy/">
 <link rel="icon" href="../icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,13 +26,13 @@
     - on-device storage: App/Studio.swift (drama-state.json in Application Support, UserDefaults
       keys in Pref), App/StageManager.swift (Documents/GuestStar/guest.m4a), App/Notifier.swift
     - on-device AI: AI/WritersRoom.swift (FoundationModels, recaps and the Confessional)
-    - analytics: none. App/Analytics.swift holds no-op hooks; 1.0 links no analytics SDK
-      (project.yml) and declares no collected data (ChargerDrama/PrivacyInfo.xcprivacy)
+    - analytics: App/Analytics.swift (TelemetryDeck, App ID in code, signals listed below),
+      TelemetryDeck SDK 2.14.2 or later, default parameters (project.yml)
     - permissions: Info.plist (NSMicrophoneUsageDescription, NSPhotoLibraryUsageDescription),
       Views/GuestStarView.swift (PhotosPicker, fileImporter, AVAudioRecorder), App/Notifier.swift
     - sharing: Views/ShareCard.swift, Views/TheaterView.swift (ShareLink)
-  App Store Connect answer for 1.0: "Data Not Collected". If analytics are ever added, this page
-  changes before that version ships. If any file above changes, this page changes in the same commit.
+  App Store Connect answer for 1.0: Product Interaction, Other Diagnostic Data and Device ID, all for
+  analytics, not linked to you, no tracking (same as Snooze Control). If any file above changes, this page changes in the same commit.
 -->
 
 <body>
@@ -67,9 +67,10 @@ unplug, or let the battery run low.</p>
 
 <h2>The short version</h2>
 <p>There is no account and no sign-in. Her episode history, your settings and anything you
-record or type stay on your iPhone. Charger Drama sends nothing to us or to anyone else: no
-analytics, no ads, no advertising identifiers and no tracking across apps or websites, so iOS
-never needs to ask permission to track you.</p>
+record or type stay on your iPhone. The only thing that leaves it is anonymous usage signals sent
+to TelemetryDeck, an analytics service built to work without identifying people. There are no
+ads, no advertising identifiers and no tracking across apps or websites, so iOS never needs to
+ask permission to track you.</p>
 
 <h2>What stays on your iPhone</h2>
 <p>Charger Drama keeps the following in its own storage on your device. None of it is sent to
@@ -99,11 +100,32 @@ recent episodes and, in the Confessional, the text you type. It runs entirely on
 iPhone. Nothing is sent to us, to Apple's servers or to any other company. Without Apple
 Intelligence, the app uses recaps written in advance and the Confessional is hidden.</p>
 
-<h2>No analytics</h2>
-<p>Charger Drama has no analytics, no crash reporting service and no server. It does not send
-signals, counts or identifiers anywhere. We learn how the app is doing only from the totals
-Apple shows every developer in App Store Connect, which Apple collects under its own privacy
-policy and only from people who chose to share them with developers.</p>
+<h2>Anonymous usage analytics</h2>
+<p>To learn which parts of the app people use, and whether she still reacts a week after
+setup, Charger Drama sends short anonymous messages ("signals") to
+<a href="https://telemetrydeck.com" target="_blank" rel="noopener">TelemetryDeck</a>. A signal
+names an event and carries a few coarse values. It never contains your name, email address,
+phone number, location, contacts, anything you type or record, your guest star clip, or her
+lines.</p>
+<p>The complete list of signals the app sends:</p>
+<ul>
+  <li>setup was started;</li>
+  <li>a trigger fired (plug in, unplug, low battery and the like), whether it was the first one,
+  and how she played it (out loud, as a notification sound, silently or in the app);</li>
+  <li>your first trigger fired;</li>
+  <li>an episode aired, with the event and a battery range (for example 21 to 50 percent);</li>
+  <li>the Share button was tapped on an episode, with the event;</li>
+  <li>an app session started.</li>
+</ul>
+<p>With each signal, the TelemetryDeck software also includes general technical details:
+device model, iOS version, app version and build, screen size, time zone, language and
+region settings, light or dark mode, text size and similar accessibility settings, and
+whether the app came from the App Store or a test build. To count unique users without
+knowing who they are, it uses a random identifier that iOS assigns to our apps on your
+device, scrambled on your iPhone with a one-way hash (SHA-256, with a value unique to this
+app) before it is sent. That hash cannot be turned back into the identifier or matched with
+data from other apps. TelemetryDeck processes signals under its own
+<a href="https://telemetrydeck.com/privacy/" target="_blank" rel="noopener">privacy policy</a>.</p>
 
 <h2>Permissions the app asks for</h2>
 <ul>
@@ -142,7 +164,8 @@ the place you choose. We don't receive a copy.</p>
 <h2>Deleting your data</h2>
 <p>"Remove the guest star" deletes your clip. Deleting the app removes everything Charger
 Drama stored on your iPhone, including her memory of every episode.</p>
-<p>We hold nothing about you to delete: the app sends nothing to us.</p>
+<p>Analytics signals are anonymous, so we have no way to find the ones that came from your
+phone. If you'd like no more signals sent, delete the app.</p>
 
 <h2>Children</h2>
 <p>Charger Drama is a comedy app for teenagers and adults and is not directed at children under
